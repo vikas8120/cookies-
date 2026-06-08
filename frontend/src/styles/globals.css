@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  background: #fff2d8;
+}
+
+#root {
+  isolation: isolate;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  @apply bg-cream text-chocolate antialiased;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(188, 163, 127, 0.28);
+}
+
+.glass-card {
+  @apply border border-white/70 bg-cream/90 shadow-luxe;
+}
+
+.section-wrap {
+  @apply mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28;
+}
+
+.drip-divider {
+  position: relative;
+}
+
+.drip-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 34px;
+  background:
+    radial-gradient(circle at 7% 0, transparent 0 16px, #fff2d8 17px 28px, transparent 29px),
+    radial-gradient(circle at 22% 0, transparent 0 14px, #fff2d8 15px 24px, transparent 25px),
+    radial-gradient(circle at 39% 0, transparent 0 18px, #fff2d8 19px 30px, transparent 31px),
+    radial-gradient(circle at 58% 0, transparent 0 13px, #fff2d8 14px 22px, transparent 23px),
+    radial-gradient(circle at 77% 0, transparent 0 16px, #fff2d8 17px 26px, transparent 27px),
+    radial-gradient(circle at 92% 0, transparent 0 12px, #fff2d8 13px 20px, transparent 21px);
+  background-repeat: repeat-x;
+  background-size: 20% 100%;
+  pointer-events: none;
+}
+
+.lux-gradient {
+  background:
+    radial-gradient(circle at top left, rgba(234, 215, 187, 0.4), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(17, 57, 70, 0.12), transparent 35%),
+    linear-gradient(180deg, rgba(255, 242, 216, 0.94), rgba(255, 255, 255, 0.96));
+}
+
+.hero-sheen {
+  background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,0), rgba(255,255,255,.2));
+  background-size: 200% 100%;
+}
+
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(17,57,70,.08) 0 1px, transparent 1.3px),
+    radial-gradient(circle at 80% 60%, rgba(17,57,70,.06) 0 1px, transparent 1.2px);
+  background-size: 14px 14px, 16px 16px;
+}
+
+.float-cookie {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.page-fade {
+  opacity: 1;
+}
+
+.page-transition {
+  will-change: transform, opacity;
+}
+
+.ticker-track {
+  animation: ticker 18s linear infinite;
+  will-change: transform;
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, -20px, 0);
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
